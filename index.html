@@ -1,81 +1,111 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Task 1 : Personal Webpage</title>
+    <title>Interactive Student Dashboard</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
 </head>
-
 <body>
-
-    <div class="container">
-
-        <h1>Jinay Ajmera</h1>
-
-        <img src="notsocool.jpeg" alt="My Photo(Obv not Cool)">
-
-        <p class="intro">
-            Hi ! I am Jinay, and I was a fresher(Hoping that I didn't fumble my FAT). Currently I am happy to be a part of CSED's Technical Team and the Events team as well . Thankful to them to provide the energy and the motivation to learn about HTML/CSS/JS and I am sure more about many things after a dreadful semester ..lol jk . 
-        </p>
-
-        <h2>My Hobbies/Interests</h2>
+    <nav>
+        <h1>Student Dashboard</h1>
         <ul>
-            <li>Playing Cricket and Volleyball(obv have to take advantage of that 6'3 height ...lol).</li>
-            <li>Watching Movies and series.</li>
-            <li>Listening to Music(Especially while driving... I enjoy driving a lot).</li>
-            <li>Keen in gaining knowledge regarding Finance.</li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#fun">Interactions</a></li>
+            <li><a href="#quiz">Quiz</a></li>
         </ul>
-
-        <h2>Skills I Have</h2>
-        <ul>
-            <li>I started learning Python and MySQL a couple of years ago, technically I did learn C/C++ as well(2nd sem obv).</li>
-            <li>Made a project where I built an AI driven F1 prediction platform which predicted the best suitable conditions and necessary requirements to build that particular car according to the driver's choices and his specifications . I also got some specific information from the F1 TV to connect the data with the server by MySQL and predict the necessary changes or modifications needed in the car for the specific race track/circuit and according to the weather conditions.</li>
-            <li>HTML/CSS/Java/JS Basics</li>
-        </ul>
-
-        <h2>Why I Joined This Club</h2>
+    </nav>
+    <section id="about">
+        <h2>About Me</h2>
+        <img src="notsocool.jpeg"
+             alt="My Photo"
+             class="main-photo">
         <p>
-            I chose CSED specifically because of innovative and creative ideas in building something which is helpful for people.
-            I believe the best way to grow is to move beyond solo projects and engage in controlled and collaborative development on a real team.
-            By joining CSED I believe I can improve my coding skills with the help of my peers and seniors who could play the role like-minded mentors, and build projects.
+            <p>Hola ! Jinay here</p>
+            <p>Enjoy the Interactive Student Dashboard I have made !!!</p>
         </p>
-
-        <h2>My Dream Goal</h2>
-        <p>
-            My dream is to become a software engineer(and stay fit enough to play any sport to break the stereotype of a software engineer i.e being lazy...jk)
-        </p>
-
-        <button onclick="changeColor()">Change Background Color</button>
-
-        <button onclick="showMessage()">Show Welcome Message</button>
-
-        <p id="message"></p>
-
-        <button onclick="showDateTime()">Date and Time</button>
-
-        <p id="datetime"></p>
-
-        <button onclick="toggleContent()">Hide/Show Hobbies/Interests</button>
-
-        <div id="hobbySection">
-
-        <h2>My Hobbies/Interests</h2>
-
-        <ul>
-            <li>Playing Cricket and Volleyball(obv have to take advantage of that 6'3 height ...lol).</li>
-            <li>Watching Movies and series.</li>
-            <li>Listening to Music(Especially while driving... I enjoy driving a lot).</li>
-            <li>Keen in gaining knowledge regarding Finance.</li>
-        </ul>
-        
+    </section>
+    <section id="skills">
+        <h2>My Skills</h2>
+        <div class="card-container">
+            <div class="card">HTML</div>
+            <div class="card">CSS</div>
+            <div class="card">JavaScript</div>
+            <div class="card">Python</div>
+            <div class="card">MySQL</div>
         </div>
-
-        <button onclick="showCSEDLove()">Special Button</button>
-
+    </section>
+    <section id="fun">
+        <h2>Interactions</h2>
+        <button onclick="toggleDarkMode()">
+            <i class="fa-solid fa-moon"></i>
+            Toggle Dark Mode
+        </button>
+        <button onclick="generateQuote()">
+            <i class="fa-solid fa-quote-left"></i>
+            Show Random Quote
+        </button>
+        <p id="quote"></p>
+        <button onclick="changeImage()">
+            <i class="fa-solid fa-image"></i>
+            Change Image
+        </button>
+        <br><br>
+        <img id="funImage"
+             src="notsocool.jpeg"
+             alt="Fun Image"
+             class="main-photo">
+        <br><br>
+        <button onclick="showCSED()">
+            <i class="fa-solid fa-heart"></i>
+            Show CSED 
+        </button>
         <p id="csedMessage"></p>
-
+    </section>
+    <section id="quiz">
+    <h2>Simple Quiz Regarding WebPage Development</h2>
+    <div class="quiz-box">
+        <p>1. Which language is used for webpage styling?</p>
+        <button onclick="checkAnswer(this, true)">
+            CSS
+        </button>
+        <button onclick="checkAnswer(this, false)">
+            HTML
+        </button>
+        <button onclick="checkAnswer(this, false)">
+            Python
+        </button>
     </div>
-
+    <div class="quiz-box">
+        <p>2. Which language is used for webpage structure?</p>
+        <button onclick="checkAnswer(this, true)">
+            HTML
+        </button>
+        <button onclick="checkAnswer(this, false)">
+            Java
+        </button>
+        <button onclick="checkAnswer(this, false)">
+            CSS
+        </button>
+    </div>
+    <div class="quiz-box">
+        <p>3. Which language is used for webpage interactions?</p>
+        <button onclick="checkAnswer(this, true)">
+            JavaScript
+        </button>
+        <button onclick="checkAnswer(this, false)">
+            Python
+        </button>
+        <button onclick="checkAnswer(this, false)">
+            C++
+        </button>
+    </div>
+    <p id="quizResult"></p>
+</section>
     <script src="script.js"></script>
-
 </body>
 </html>

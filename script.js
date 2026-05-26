@@ -1,34 +1,30 @@
-function changeColor() {
-    document.body.style.backgroundColor = "#cf7d7d";
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
 }
-
-function showMessage() {
-    document.getElementById("message").innerHTML =
-        "Welcome to my First Task - creating personal webpage !";
+function generateQuote() {
+    let quotes = [
+        "Success starts with self-belief.",
+        "Dream big and work hard.",
+        "Coding is creativity with logic.",
+        "Every expert was once a beginner.",
+        "Small progress is still progress."
+    ];
+    let randomIndex = Math.floor(Math.random() * quotes.length);
+    document.getElementById("quote").innerHTML =
+        quotes[randomIndex];
 }
-
-function showDateTime() {
-    let current = new Date();
-
-    document.getElementById("datetime").innerHTML =
-        current;
-}
-
-function toggleContent() {
-
-    let section = document.getElementById("hobbySection");
-
-    if (section.style.display === "none") {
-        section.style.display = "block";
+function changeImage() {
+    let image = document.getElementById("funImage");
+    if (image.src.includes("notsocool.jpeg")) {
+        image.src = "pic.jpeg";
+        image.style.borderRadius = "10px";
     }
-
     else {
-        section.style.display = "none";
+        image.src = "notsocool.jpeg";
+        image.style.borderRadius = "50%";
     }
 }
-
-function showCSEDLove() {
-
+function showCSED() {
     document.getElementById("csedMessage").innerHTML =
         "❤️ " +
         "<span style='color:red;'>C</span>" +
@@ -36,4 +32,14 @@ function showCSEDLove() {
         "<span style='color:green;'>E</span>" +
         "<span style='color:blue;'>D</span>" +
         " ❤️";
+}
+function checkAnswer(button, isCorrect) {
+    if (isCorrect) {
+        document.getElementById("quizResult").innerHTML =
+            "Correct Answer 🎉";
+    }
+    else {
+        document.getElementById("quizResult").innerHTML =
+            "Wrong Answer ❌";
+    }
 }
